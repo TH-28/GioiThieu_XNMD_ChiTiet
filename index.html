@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xí nghiệp May đo Quân đội - Tổng Công ty 28</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --bg-surface: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --primary: #0284c7;
+            --primary-light: #e0f2fe;
+            --accent: #0f766e;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 3D Typography Engine */
+        .text-3d {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            color: #1e293b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 
+                1px 1px 0px #e2e8f0,
+                2px 2px 0px #cbd5e1,
+                3px 3px 0px #94a3b8,
+                4px 4px 0px #64748b,
+                5px 5px 8px rgba(0,0,0,0.15);
+            margin-bottom: 1.5rem;
+        }
+
+        .text-3d-sub {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: 1px 1px 0px #cbd5e1, 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Mobile Adjustments for 3D Text */
+        @media (max-width: 768px) {
+            .text-3d {
+                font-size: 1.75rem;
+                text-shadow: 1px 1px 0px #e2e8f0, 2px 2px 0px #cbd5e1, 3px 3px 4px rgba(0,0,0,0.1);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--bg-surface);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+            height: 70px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .brand img {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 48px; /* Touch target */
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            cursor: pointer;
+            padding: 10px;
+            min-height: 48px;
+            min-width: 48px;
+        }
+
+        /* Layout & Containers */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section.page-view {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        section.page-view.active-view {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Grids & Cards */
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .grid-1 { grid-template-columns: 1fr; }
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+        .card {
+            background: var(--bg-surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            height: 100%;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .card-header i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 0.75rem;
+            border-radius: 8px;
+        }
+
+        .card-header h3 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        /* Checklists inside cards */
+        .checklist {
+            list-style: none;
+        }
+        .checklist li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .checklist li::before {
+            content: '\f058';
+            font-family: 'FontAwesome';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        /* Warning list */
+        .warning-list li::before {
+            content: '\f071';
+            color: var(--warning);
+        }
+
+        /* Media & Images */
+        .img-responsive {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+            max-height: 40vh;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-banner {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .gallery-grid img {
+            height: 200px;
+            transition: transform 0.3s ease;
+        }
+        .gallery-grid img:hover {
+            transform: scale(1.02);
+        }
+
+        /* KPI Scorecards */
+        .kpi-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .kpi-card {
+            flex: 1;
+            min-width: 200px;
+            background: var(--bg-surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            font-family: 'Playfair Display', serif;
+        }
+        .kpi-label {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Mobile specific rules */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--bg-surface);
+                padding: 1rem;
+                box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            }
+            .nav-links.show { display: flex; }
+            .hamburger { display: block; }
+            .hero-banner { height: 200px; }
+            
+            /* Horizontal scrolling container for secondary nav/tables */
+            .scroll-x-mobile {
+                display: flex;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                gap: 1rem;
+                padding-bottom: 0.5rem;
+            }
+            .scroll-x-mobile > * { flex: 0 0 auto; width: 85%; }
+        }
+        
+        .muted-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-style: italic;
+            display: block;
+            margin-top: 0.5rem;
+            background: #f1f5f9;
+            padding: 0.5rem;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Primary Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#tong-quan" class="brand">
+                <img src="Logo TCT 28_3D V2.jpg" alt="Logo TCT 28">
+                <span>XNMĐ 28</span>
+            </a>
+            <button class="hamburger" id="mobile-menu-btn" aria-label="Toggle Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-links" id="nav-links">
+                <a href="#tong-quan" class="nav-link"><i class="fas fa-info-circle"></i> Tổng quan</a>
+                <a href="#san-pham" class="nav-link"><i class="fas fa-box-open"></i> Sản phẩm</a>
+                <a href="#nang-luc" class="nav-link"><i class="fas fa-industry"></i> Năng lực & Quy trình</a>
+                <a href="#co-cau" class="nav-link"><i class="fas fa-sitemap"></i> Cơ cấu tổ chức</a>
+                <a href="#ket-luan" class="nav-link"><i class="fas fa-flag"></i> Kết luận</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="container">
+        
+        <!-- SECTION: Tổng quan -->
+        <section id="tong-quan" class="page-view">
+            <img src="Khuon vien 1.jpg" alt="Khuôn viên công ty" class="hero-banner">
+            <h1 class="text-3d">Thông tin Tổng quan</h1>
+            
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-building"></i>
+                        <h3>Giới thiệu chung</h3>
+                    </div>
+                    <ul class="checklist">
+                        <li><strong>Tên đầy đủ:</strong> Xí nghiệp May đo Quân đội - Tổng Công ty 28</li>
+                        <li><strong>Đơn vị chủ quản:</strong> Tổng Công ty 28 (100% vốn nhà nước, trực thuộc Tổng cục Hậu cần - Kỹ thuật – Bộ Quốc phòng)</li>
+                        <li><strong>Tên viết tắt:</strong> Xí nghiệp May đo</li>
+                        <li><strong>Lĩnh vực hoạt động:</strong> Sản xuất quần áo, trang phục quân đội và các sản phẩm dệt may khác.</li>
+                        <li><strong>Lịch sử hình thành và phát triển:</strong> Tiền thân từ Tiểu đoàn 1 (Cục Hậu cần Miền) thành lập năm 1975. Qua nhiều giai đoạn phát triển, Xí nghiệp đã khẳng định vị thế là đơn vị chủ lực, nòng cốt của Tổng Công ty 28 trong lĩnh vực sản xuất hậu cần, chuyên về các sản phẩm may mặc, đặc biệt là quân trang.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-address-card"></i>
+                        <h3>Thông tin liên hệ & Trụ sở</h3>
+                    </div>
+                    <ul class="checklist">
+                        <li><strong>Trụ sở chính:</strong> 216R Quang Trung, Phường Gò Vấp, TP Hồ Chí Minh.
+                        <li><strong>Giám đốc:</strong> Mr. Cao Quốc Dũng</li>
+                        <li><strong>Điện thoại:</strong> +84.839.895.823 / 839.894.121; +84.168.301.2000</li>
+                        <li><strong>Email:</strong> dungcq@agtexmaydo.com.vn</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="text-3d-sub" style="margin-top: 2rem;">Cơ sở vật chất & Cảnh quan</h2>
+            <div class="gallery-grid">
+                <img src="Khuon vien 2.jpg" alt="Khuôn viên 2" class="img-responsive">
+                <img src="Khuon vien 3.jpg" alt="Khuôn viên 3" class="img-responsive">
+                <img src="Khuon vien 4.jpg" alt="Khuôn viên 4" class="img-responsive">
+                <img src="Khuon vien 5.jpg" alt="Khuôn viên 5" class="img-responsive">
+            </div>
+
+            <h2 class="text-3d-sub" style="margin-top: 2rem;">Chứng nhận Hệ thống Quản lý</h2>
+            <div class="grid grid-3">
+                <img src="Chung nhan 1.jpg" alt="Chứng nhận 1" class="img-responsive">
+                <img src="Chung nhan 2.jpg" alt="Chứng nhận 2" class="img-responsive">
+                <img src="Chung nhan 3.jpg" alt="Chứng nhận 3" class="img-responsive">
+            </div>
+        </section>
+
+        <!-- SECTION: Sản phẩm -->
+        <section id="san-pham" class="page-view">
+            <h1 class="text-3d">Danh mục Sản phẩm & Dịch vụ</h1>
+            
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Quân trang</h3>
+                    </div>
+                    <p>Là sản phẩm chủ lực, các sản phẩm quân trang của xí nghiệp được đánh giá cao về chất lượng, độ bền và màu sắc.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-tshirt"></i>
+                        <h3>Hàng kinh tế</h3>
+                    </div>
+                    <p>Để đa dạng hóa và ổn định sản xuất, Xí nghiệp phát triển mạnh mảng này, bao gồm: đồng phục ngành, bảo hộ lao động (BHLĐ); hàng thời trang hợp tác với Belluni và các đối tác khác (quần tây, khaki...); nhận gia công (CM) và chủ động sản xuất hàng FOB (mua nguyên liệu, bán thành phẩm) cho thị trường nội địa.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-store"></i>
+                        <h3>Dịch vụ khác</h3>
+                    </div>
+                    <p>Duy trì 2 Cửa hàng May đo tại TP.HCM và Đà Nẵng; triển khai hoạt động thương mại và hợp tác gia công ngoài.</p>
+                </div>
+            </div>
+
+            <h2 class="text-3d-sub" style="margin-top: 2rem;">Thư viện Sản phẩm Tiêu biểu</h2>
+            <div class="gallery-grid">
+                <img src="San pham 1.jpg" alt="Sản phẩm 1" class="img-responsive">
+                <img src="San pham 2.jpg" alt="Sản phẩm 2" class="img-responsive">
+                <img src="San pham 3.jpg" alt="Sản phẩm 3" class="img-responsive">
+                <img src="San pham 4.jpg" alt="Sản phẩm 4" class="img-responsive">
+                <img src="San pham 5.jpg" alt="Sản phẩm 5" class="img-responsive">
+                <img src="San pham 6.jpg" alt="Sản phẩm 6" class="img-responsive">
+            </div>
+        </section>
+
+        <!-- SECTION: Năng lực & Quy trình -->
+        <section id="nang-luc" class="page-view">
+            <h1 class="text-3d">Năng lực & Quy trình Sản xuất</h1>
+            
+            <div class="kpi-container">
+                <div class="kpi-card">
+                    <div class="kpi-value">325</div>
+                    <div class="kpi-label">Nhân lực (Người)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">6,600+</div>
+                    <div class="kpi-label">Tổng diện tích (m²)</div>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-users-cog"></i>
+                        <h3>Năng lực hiện tại</h3>
+                    </div>
+                    <ul class="checklist">
+                        <li><strong>Nhân lực:</strong> Duy trì quy mô khoảng 325 người. Đội ngũ gồm cán bộ quản lý, kỹ thuật và công nhân có kinh nghiệm.</li>
+                        <li><strong>Cơ sở vật chất & Thiết bị:</strong> Tổng diện tích xây dựng trên 6.600 m² gồm nhà xưởng, văn phòng và khu phụ trợ. Hệ thống máy móc khá đầy đủ, tuy nhiên một phần thiết bị đã cũ, cần được đầu tư nâng cấp để tăng năng suất, giảm chi phí.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-project-diagram"></i>
+                        <h3>Quy trình & Nút thắt</h3>
+                    </div>
+                    <ul class="checklist warning-list">
+                        <li><strong>Quy trình linh hoạt nhưng phức tạp:</strong> Quy trình sản xuất phải đáp ứng cả yêu cầu sản xuất hàng loạt (cho hàng kinh tế, một phần quân trang) và yêu cầu cắt lẻ 100% (cho hàng may đo, hàng gấp). Công tác đo đạc, chờ đợi chốt danh sách, xử lý thay đổi nhân sự đột xuất làm tăng độ phức tạp và kéo dài thời gian chuẩn bị sản xuất.</li>
+                        <li><strong>Nút thắt tại khâu cắt:</strong> Việc phải cắt lẻ 100% cho các đơn hàng đặc thù gây áp lực rất lớn lên Tổ Cắt, dẫn đến tiến độ cắt chậm, ảnh hưởng trực tiếp đến việc cung cấp bán thành phẩm (BTP) cho các chuyền may, gây tình trạng chuyền phải chờ đợi BTP.</li>
+                        <li><strong>Phụ thuộc:</strong> Xí nghiệp phụ thuộc lớn vào chuỗi cung ứng NPL từ Tổng Công ty. Sự không đồng bộ, chậm trễ hoặc chất lượng NPL không đảm bảo từ cấp trên gây khó khăn trực tiếp và làm phát sinh chi phí xử lý tại Xí nghiệp. Đôi khi cần sự hỗ trợ từ đơn vị bạn.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="text-3d-sub" style="margin-top: 2rem;">Thiết bị Máy móc & Hệ thống Kho</h2>
+            <div class="gallery-grid">
+                <img src="May 1.jpg" alt="Máy móc 1" class="img-responsive">
+                <img src="May 2.jpg" alt="Máy móc 2" class="img-responsive">
+                <img src="May 3.jpg" alt="Máy móc 3" class="img-responsive">
+                <img src="may 4.jpg" alt="Máy móc 4" class="img-responsive">
+                <img src="Kho 1.jpg" alt="Kho bãi 1" class="img-responsive">
+                <img src="Kho 2.jpg" alt="Kho bãi 2" class="img-responsive">
+            </div>
+            
+            <h2 class="text-3d-sub" style="margin-top: 2rem;">Hoạt động Phân xưởng</h2>
+            <div class="gallery-grid">
+                <img src="Xuong may 1.jpg" alt="Xưởng may 1" class="img-responsive">
+                <img src="Xuong may 2.jpg" alt="Xưởng may 2" class="img-responsive">
+            </div>
+        </section>
+
+        <!-- SECTION: Cơ cấu tổ chức -->
+        <section id="co-cau" class="page-view">
+            <h1 class="text-3d">Cơ cấu tổ chức & Chức năng</h1>
+
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-header">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>Sơ đồ Cơ cấu chung</h3>
+                </div>
+                <ul class="checklist" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <li>Giám đốc, Phó giám đốc</li>
+                    <li>Phòng Tài chính Hành chính</li>
+                    <li>Phòng Kỹ thuật</li>
+                    <li>Phòng Kế hoạch</li>
+                    <li>Xưởng may (gồm Tổ Cắt, Tổ Hoàn tất, 9 chuyền may và 1 chuyền may lẻ)</li>
+                </ul>
+            </div>
+
+            <h2 class="text-3d-sub">Chức năng chi tiết các đơn vị</h2>
+            
+            <div class="grid grid-2 scroll-x-mobile">
+                <!-- Phòng TC-HC -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-users"></i>
+                        <h3>Phòng Tài chính Hành chính</h3>
+                    </div>
+                    <ul class="checklist">
+                        <li>Lập kế hoạch, đào tạo, bồi dưỡng nhân viên.</li>
+                        <li>Hướng dẫn thực hiện các chế độ kế toán, tài chính.</li>
+                        <li>Kiểm soát chứng từ, ghi chép sổ sách, lập báo cáo tài chính, báo cáo thuế.</li>
+                        <li>Kiểm kê tài sản, quản lý công nợ.</li>
+                        <li>Lập kế hoạch thu chi, đề xuất sử dụng vốn, thực hiện thanh quyết toán.</li>
+                        <li>Đề xuất cải tiến quy chế, quy định liên quan đến tài chính, kế toán.</li>
+                        <li>Phối hợp với các đơn vị khác để thực hiện kế hoạch và giải quyết các vấn đề phát sinh.</li>
+                        <li>Cung cấp số liệu, tài liệu kế toán, tài chính cho lãnh đạo và các đơn vị khác.</li>
+                        <li>Công tác văn thư: Tiếp nhận, quản lý, chuyển phát công văn, tài liệu, thư tín; quản lý con dấu.</li>
+                        <li>Công tác chính trị: Lập kế hoạch, hướng dẫn tuyên truyền, giáo dục chính trị và tổ chức các hoạt động thi đua, khen thưởng.</li>
+                        <li>Công tác lao động: Thực hiện các công việc liên quan đến chế độ lao động, tiền lương, nâng lương, nâng bậc, tuyển dụng và đào tạo.</li>
+                        <li>Công tác y tế: Lập kế hoạch khám chữa bệnh, sơ cấp cứu, an toàn vệ sinh thực phẩm và theo dõi sức khỏe cán bộ công nhân viên.</li>
+                        <li>Công tác hậu cần: Quản lý bếp ăn, nhà ăn, doanh trại, cơ sở vật chất, trang thiết bị và chăm sóc cây xanh trong công ty.</li>
+                    </ul>
+                </div>
+
+                <!-- Phòng Kế hoạch -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-pie"></i>
+                        <h3>Phòng Kế hoạch</h3>
+                    </div>
+                    <ul class="checklist">
+                        <li>Lập kế hoạch: Xây dựng và triển khai các kế hoạch sản xuất dài hạn, kế hoạch năm, kế hoạch nguồn lực và các kế hoạch khác liên quan đến hoạt động của công ty.</li>
+                        <li>Điều phối sản xuất: Đảm bảo tiến độ sản xuất của các đơn vị, giải quyết các vấn đề phát sinh và đảm bảo kế hoạch giao hàng đúng hạn.</li>
+                        <li>Quản lý vật tư, hàng hóa: Thực hiện kiểm soát việc mua nguyên vật liệu, sản phẩm, vật tư, công cụ dụng cụ. Kiểm tra chứng từ, lập phiếu xuất nhập kho và theo dõi quản lý kho hàng hóa.</li>
+                        <li>Thống kê và báo cáo: Lập các báo cáo định kỳ về kế hoạch, ước thực hiện và xây dựng kế hoạch năm, báo cáo cho Giám đốc và Tổng Công ty.</li>
+                        <li>Pháp chế: Tham mưu cho Giám đốc về việc tuân thủ pháp luật, hệ thống hóa văn bản pháp luật và thực hiện các hoạt động pháp lý liên quan.</li>
+                        <li>Xuất nhập khẩu: Soạn thảo chứng từ, làm thủ tục hải quan, giao nhận hàng hóa và cập nhật tình hình xuất nhập khẩu.</li>
+                        <li>Cơ điện: Quản lý máy móc thiết bị, lập kế hoạch bảo trì, bảo dưỡng và sửa chữa.</li>
+                        <li>Các nhiệm vụ khác: Vận hành lò hơi, lái xe, bốc xếp hàng hóa và các công việc khác theo phân công.</li>
+                    </ul>
+                </div>
+
+                <!-- Phòng Kỹ thuật -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-cogs"></i>
+                        <h3>Phòng Kỹ thuật</h3>
+                    </div>
+                    <ul class="checklist">
+                        <li>Kiểm soát tài liệu, dữ liệu kỹ thuật.</li>
+                        <li>Triển khai hệ thống quản lý chất lượng theo tiêu chuẩn.</li>
+                        <li>Kiểm tra việc thực hiện công việc của các nhóm.</li>
+                        <li>Giải quyết các vấn đề về chất lượng sản phẩm.</li>
+                        <li>Thiết kế và quản lý rập.</li>
+                        <li>Dịch tài liệu kỹ thuật, lập bảng rải chuyền, quy trình công nghệ.</li>
+                        <li>May mẫu.</li>
+                        <li>Kiểm tra nguyên liệu đầu vào.</li>
+                        <li>Quản lý tài liệu kỹ thuật và định mức nguyên phụ liệu.</li>
+                    </ul>
+                </div>
+
+                <!-- Tổ cắt -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-cut"></i>
+                        <h3>Tổ cắt</h3>
+                    </div>
+                    <ul class="checklist">
+                        <li>Tổ trưởng cắt chịu trách nhiệm điều phối chung, nhận kế hoạch sản xuất, đảm bảo tiến độ và chất lượng sản phẩm.</li>
+                        <li>Tổ trưởng sản xuất trực tiếp điều hành tổ cắt, phân công công việc và kiểm tra chất lượng sản phẩm.</li>
+                        <li>Nhân viên kỹ thuật nhận kế hoạch, kiểm tra sơ đồ, mẫu gọt và hướng dẫn, giám sát quá trình sản xuất.</li>
+                        <li>Nhân viên thống kê theo dõi, báo cáo tiến độ sản xuất, lập bảng lương và các công việc hành chính khác.</li>
+                        <li>Nhân viên KCS kiểm tra chất lượng sản phẩm trong suốt quá trình sản xuất, từ nguyên liệu đầu vào đến thành phẩm cuối cùng.</li>
+                        <li>Công nhân trải vải, cắt, đánh số, ép keo, xếp, gọt thực hiện các công đoạn sản xuất theo đúng hướng dẫn kỹ thuật.</li>
+                        <li>Công nhân giao bán thành phẩm chịu trách nhiệm tiếp nhận, bảo quản và cấp phát sản phẩm theo kế hoạch.</li>
+                        <li>Công nhân bù hàng cắt bù sản phẩm bị loại và công nhân may canh tóc thực hiện công đoạn may.</li>
+                    </ul>
+                </div>
+                
+                <!-- Xưởng may -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-industry"></i>
+                        <h3>Xưởng may</h3>
+                    </div>
+                    <ul class="checklist">
+                        <li>Quản đốc phân xưởng chịu trách nhiệm về hoạt động chung, lập kế hoạch, giải quyết khiếu nại, quản lý lao động và thực hiện chính sách chất lượng.</li>
+                        <li>Phó quản đốc hỗ trợ quản đốc và giám sát sản xuất, quản lý máy móc thiết bị.</li>
+                        <li>Nhân viên thống kê theo dõi nhân lực, máy móc, tính toán năng suất lao động, nhu cầu vật tư và làm bảng lương.</li>
+                        <li>Tổ trưởng KCS kiểm tra chất lượng sản phẩm trước khi giao hàng, kiểm soát tài liệu liên quan và đề xuất khắc phục lỗi.</li>
+                        <li>Công nhân KCS kiểm tra sản phẩm trên chuyền và báo cáo sản phẩm không phù hợp.</li>
+                        <li>Tổ trưởng sản xuất chịu trách nhiệm triển khai kế hoạch, đảm bảo chất lượng, quản lý máy móc và báo cáo sự cố.</li>
+                        <li>Tổ phó sản xuất hỗ trợ tổ trưởng và thay thế khi cần thiết.</li>
+                        <li>Công nhân sản xuất thực hiện công việc trên chuyền và đảm bảo chất lượng sản phẩm.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="gallery-grid" style="margin-top: 2rem;">
+                <img src="Xuong may 3.jpg" alt="Công nhân làm việc 1" class="img-responsive">
+                <img src="Xuong may 4.jpg" alt="Công nhân làm việc 2" class="img-responsive">
+            </div>
+
+        </section>
+
+        <!-- SECTION: Kết luận -->
+        <section id="ket-luan" class="page-view">
+            <h1 class="text-3d">Kết luận</h1>
+
+            <div class="card" style="margin-top: 2rem; background: var(--primary-light); border-color: var(--primary);">
+                <p style="font-size: 1.05rem; color: var(--text-main); font-weight: 500; line-height: 1.8;">
+                    Xí nghiệp May đo Quân đội hoạt động trong môi trường đặc thù với sứ mệnh quan trọng là sản xuất quân trang, đồng thời nỗ lực phát triển hàng kinh tế. Đặc điểm sản xuất với nhiều đơn hàng may đo, cắt lẻ, yêu cầu gấp về thời gian đặt ra nhiều thách thức về quy trình, chi phí và nguồn lực. Tuy nhiên, với nền tảng kinh nghiệm, uy tín và quyết tâm cao, Xí nghiệp đang từng bước khắc phục khó khăn, hướng tới mục tiêu nâng cao năng lực cạnh tranh, hoàn thành xuất sắc nhiệm vụ được giao và đóng góp vào sự phát triển chung của Tổng Công ty 28.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Navigation System Logic
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main > section.page-view');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const navLinksContainer = document.getElementById('nav-links');
+
+            function navigate(targetHash) {
+                // Default to first section if empty
+                let effectiveHash = targetHash || '#tong-quan';
+                
+                // Identify target section
+                let targetSection = document.querySelector(effectiveHash);
+                
+                // Logic: If targetHash is a parent, find first child logic (simplified for single level SPA here)
+                // In this architecture, all views are siblings. 
+                if (!targetSection) {
+                    effectiveHash = '#tong-quan';
+                    targetSection = document.querySelector(effectiveHash);
+                }
+
+                // Hide all sections, remove active states
+                sections.forEach(sec => sec.classList.remove('active-view'));
+                navLinks.forEach(link => link.classList.remove('active'));
+
+                // Show target section, set active nav link
+                if(targetSection) {
+                    targetSection.classList.add('active-view');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+                
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href') === effectiveHash) {
+                        link.classList.add('active');
+                    }
+                });
+
+                // Auto-close mobile menu
+                if (navLinksContainer.classList.contains('show')) {
+                    navLinksContainer.classList.remove('show');
+                }
+            }
+
+            // Click events for links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetHash = e.currentTarget.getAttribute('href');
+                    history.pushState(null, null, targetHash);
+                    navigate(targetHash);
+                });
+            });
+
+            // Browser back/forward button event
+            window.addEventListener('popstate', () => {
+                navigate(location.hash);
+            });
+
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinksContainer.classList.toggle('show');
+            });
+
+            // Initialization
+            navigate(location.hash);
+        });
+    </script>
+</body>
+</html>
